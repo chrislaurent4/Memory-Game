@@ -1,14 +1,76 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MemoryGame</title>
+
+    <title>Okinawa Memory</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Jeu de Memory</h1> 
-    <div id="game-board"></div>  
+
+    <main class="game-container">
+
+        <!-- En-tête du jeu -->
+        <header class="game-header">
+            <h1>Okinawa Memory</h1>
+            <p class="japanese-title" lang="ja">沖縄</p>
+            <p class="subtitle">
+                Retrouvez les 8 paires et découvrez Okinawa.
+            </p>
+        </header>
+
+        <!-- Tableau des statistiques -->
+        <section class="game-stats" aria-label="Statistiques de la partie">
+
+            <div class="stat">
+                <span class="stat-label">Coups</span>
+                <span id="moves">0</span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-label">Temps</span>
+                <span id="timer">00:00</span>
+            </div>
+
+            <div class="stat">
+                <span class="stat-label">Meilleur score</span>
+                <span id="best-score">--</span>
+            </div>
+
+        </section>
+
+        <!-- Plateau de jeu -->
+        <div id="game-board"></div>
+
+        <!-- Bouton de redémarrage -->
+        <button id="restart-btn" type="button">
+            Rejouer
+        </button>
+
+        <!-- Fenêtre de victoire -->
+        <dialog id="victory-dialog" aria-labelledby="victory-title">
+
+            <h2 id="victory-title">Félicitations !</h2>
+
+            <p>Vous avez retrouvé les 8 paires.</p>
+
+            <p id="final-moves"></p>
+            <p id="final-time"></p>
+
+            <button id="play-again-btn" type="button">
+                Nouvelle partie
+            </button>
+
+        </dialog>
+
+    </main>
+
     <script src="script.js"></script>
+
 </body>
+
 </html>

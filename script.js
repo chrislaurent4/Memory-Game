@@ -14,15 +14,75 @@ function createCard(cardUrl) {
 
 const gameBoard = document.getElementById('game-board');
 let selectedCards = [];
+let moves = 0;
+const movesDisplay = document.getElementById('moves');
+let seconds = 0;
+let timerInterval = null;
+let comparisonTimeout = null;
+let startTime = null;
+const timerDisplay = document.getElementById('timer');
+const victoryDialog = document.getElementById('victory-dialog');
+const finalMoves = document.getElementById('final-moves');
+const finalTime = document.getElementById('final-time');
+const playAgainBtn = document.getElementById('play-again-btn');
+
+// Gestion du meilleur score
+const bestScoreDisplay = document.getElementById('best-score');
+
+let bestScore = null;
+
+try {
+    const savedScore = Number(localStorage.getItem('okinawaBestScore'));
+
+    if (Number.isInteger(savedScore) && savedScore >= 8) {
+        bestScore = savedScore;
+        bestScoreDisplay.textContent = bestScore;
+    }
+} catch (error) {
+    console.warn("Stockage local indisponible.");
+}
+
+function updateBestScore() {
+
+    if (bestScore === null || moves < bestScore) {
+
+        bestScore = moves;
+
+        bestScoreDisplay.textContent = bestScore;
+
+        try {
+            localStorage.setItem('okinawaBestScore', String(bestScore));
+        } catch (error) {
+            console.warn("Impossible de sauvegarder le score.");
+        }
+    }
+}
+function startTimer() {
+    startTime = Date.now();
+
+    timerInterval = setInterval(() => {
+        seconds = Math.floor((Date.now() - startTime) / 1000);
+
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, '0') + ':' +
+            String(remainingSeconds).padStart(2, '0');
+
+    }, 1000);
+}
+
+// Photographies d'Okinawa
 const cards = [
-    'https://picsum.photos/id/237/100/100',
-    'https://picsum.photos/id/238/100/100',
-    'https://picsum.photos/id/239/100/100',
-    'https://picsum.photos/id/240/100/100',
-    'https://picsum.photos/id/241/100/100',
-    'https://picsum.photos/id/242/100/100',
-    'https://picsum.photos/id/243/100/100',
-    'https://picsum.photos/id/244/100/100'
+    'images/hibiscus.webp',
+    'images/kouri-bridge.webp',
+    'images/miyakojima.webp',
+    'images/sanshin.webp',
+    'images/shisa.webp',
+    'images/shuri.webp',
+    'images/tropical-fish.webp',
+    'images/whale-shark.webp'
 ];
 
 function duplicateArray(arraySimple) {
@@ -51,10 +111,16 @@ function onCardClick(e) {
     if (selectedCards.length >= 2 || card.classList.contains('flip')) {
         return;
     }
+    if (timerInterval === null) {
+        startTimer();
+    }
+
     card.classList.add('flip');
     selectedCards.push(card);
     if (selectedCards.length === 2) {
-        setTimeout(() => {
+        moves++;
+        movesDisplay.textContent = moves;
+        comparisonTimeout = setTimeout(() => {
             if (selectedCards[0].dataset.value === selectedCards[1].dataset.value) {
                 selectedCards[0].classList.add('matched');
                 selectedCards[1].classList.add('matched');
@@ -62,7 +128,12 @@ function onCardClick(e) {
                 selectedCards[1].removeEventListener('click', onCardClick);
                 const allCardsNotMatched = document.querySelectorAll('.card:not(.matched)');
                 if (allCardsNotMatched.length === 0) {
-                    alert("Bravo, vous avez gagné !");
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    finalMoves.textContent = `Nombre de coups : ${moves}`;
+                    finalTime.textContent = `Temps réalisé : ${timerDisplay.textContent}`;
+                    updateBestScore();
+                    victoryDialog.showModal();
                 }
             }
             else {
@@ -72,4 +143,44 @@ function onCardClick(e) {
             selectedCards = [];
         }, 1000);
     }
-} 
+}
+// Redémarrer une partie
+function restartGame() {
+
+    // Arrêter le chronomètre et la comparaison
+    clearInterval(timerInterval);
+    clearTimeout(comparisonTimeout);
+
+    // Réinitialiser les variables
+    timerInterval = null;
+    comparisonTimeout = null;
+    startTime = null;
+    seconds = 0;
+    moves = 0;
+    selectedCards = [];
+
+    // Réinitialiser les compteurs
+    movesDisplay.textContent = '0';
+    timerDisplay.textContent = '00:00';
+
+    // Vider le plateau
+    gameBoard.replaceChildren();
+
+    // Mélanger les cartes
+    allCards = shuffleArray(duplicateArray(cards));
+
+    // Recréer le plateau
+    allCards.forEach(card => {
+        const cardHtml = createCard(card);
+        gameBoard.appendChild(cardHtml);
+    });
+}
+
+// Activer le bouton Rejouer
+document.getElementById('restart-btn')
+    .addEventListener('click', restartGame);
+// Relancer le jeu depuis la fenêtre de victoire
+playAgainBtn.addEventListener('click', () => {
+    victoryDialog.close();
+    restartGame();
+}); 
