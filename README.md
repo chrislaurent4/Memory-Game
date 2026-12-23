@@ -1,89 +1,107 @@
 # 🎮 Memory Game
 
-[▶️ Jouer en ligne / Play online](https://chrislaurent4.github.io/Memory-Game/)
+An interactive visual memory game built with HTML, CSS and Vanilla JavaScript.
 
----
+Developed as part of my Web and Mobile Development training at Studi.
 
-## 🇫🇷 Présentation
+## 🌐 Live Demo
 
-Jeu de mémoire visuelle interactif développé dans le cadre de ma formation
-Développeur Web et Web Mobile chez Studi.
+[▶ Play Memory Game](https://chrislaurent4.github.io/Memory-Game/)
 
-L'objectif est de retrouver les huit paires de cartes identiques
-en mémorisant leur emplacement sur le plateau.
+The game is available directly in your browser and features a French-language interface.
 
-### Fonctionnalités
+## 📖 Project Overview
 
-- Plateau de 16 cartes
-- Mélange aléatoire des cartes
-- Animation de retournement en CSS
-- Vérification automatique des correspondances
-- Gestion du délai entre les retournements
-- Protection contre les clics multiples
-- Détection de la victoire
+Memory Game is a browser-based card matching game designed to challenge visual memory and concentration.
 
-### Technologies utilisées
+The objective is to find all eight matching pairs by remembering the position of each card on the board.
 
-- HTML5
-- CSS3
-- JavaScript Vanilla
-- GitHub Pages
+This project focuses on JavaScript fundamentals, DOM manipulation, event handling and game logic.
 
-### Compétences mises en pratique
+## ✨ Features
 
-- Manipulation du DOM
-- Gestion des événements JavaScript
-- Utilisation des tableaux et des fonctions
-- Gestion des conditions
-- Utilisation de setTimeout()
-- Animations et transitions CSS
-- Déploiement d'une application web
-
----
-
-## 🇬🇧 Overview
-
-An interactive memory card game developed as part of my
-Web and Mobile Web Developer training at Studi.
-
-The objective is to find all eight matching pairs of cards
-using visual memory.
-
-### Features
-
-- 16-card game board
+- 16-card game board (4 × 4 grid)
+- Eight matching pairs
 - Random card shuffling
 - CSS card-flipping animations
 - Automatic pair matching
-- Timed card reversals
+- Visual feedback for matching cards
+- Delayed reversal of unmatched cards
 - Multiple-click protection
 - Victory detection
 
-### Technologies
+## 🕹️ How to Play
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- GitHub Pages
+1. Click on a card to reveal its image.
+2. Select a second card.
+3. If both cards match, they remain visible.
+4. If they do not match, they flip back after a short delay.
+5. Memorize the position of each image.
+6. Find all eight pairs to win the game.
 
-### Skills developed
+## ⚙️ Game Logic
+
+The game uses JavaScript to manage card interactions and track the current game state.
+
+- Shuffle cards at the beginning of each game.
+- Track selected cards.
+- Compare revealed images.
+- Temporarily prevent additional selections during comparisons.
+- Keep matching pairs visible.
+- Reset unmatched cards using setTimeout().
+- Detect when all pairs have been found.
+
+## 🛠️ Technologies
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Layout, styling and animations |
+| Vanilla JavaScript | Game logic and user interactions |
+| GitHub Pages | Hosting and deployment |
+
+## 💻 Technical Skills
 
 - DOM manipulation
-- JavaScript event handling
+- JavaScript event listeners
 - Arrays and functions
 - Conditional logic
-- Using setTimeout()
+- Game state management
+- Asynchronous execution with setTimeout()
 - CSS animations and transitions
+- Git and GitHub
 - Web application deployment
 
----
+## 📂 Project Structure
 
-## 👨‍💻 Auteur / Author
+| File | Description |
+|---|---|
+| index.html | Main HTML document |
+| style.css | Styling and card animations |
+| script.js | Game logic and event handling |
+| README.md | Project documentation |
+
+## 🚀 Potential Improvements
+
+- Move counter
+- Game timer
+- Restart button
+- Enhanced victory screen
+- Best score storage using localStorage
+- Multiple difficulty levels
+- Improved visual design
+
+## 📌 Project Status
+
+Functional and deployed on GitHub Pages.
+
+The current version provides a complete playable memory matching game.
+
+## 👤 Author
 
 **Christophe Laurent**
 
+Web and Mobile Development Student at Studi
+
 [GitHub Profile](https://github.com/chrislaurent4)
 
-### Ressources / Resources
-
-Images provided by [Lorem Picsum](https://picsum.photos/).
