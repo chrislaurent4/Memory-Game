@@ -1,107 +1,62 @@
-# 🎮 Memory Game
+# Okinawa Memory 2.0 · 沖縄
 
-An interactive visual memory game built with HTML, CSS and Vanilla JavaScript.
+Find eight matching pairs in as few moves as possible. Flip a card to discover a scene from Okinawa, from the bridge to Kouri Island to a traditional sanshin.
 
-Developed as part of my Web and Mobile Development training at Studi.
+[Play on GitHub Pages](https://chrislaurent4.github.io/Memory-Game/) · French interface · HTML, CSS and vanilla JavaScript
 
-## 🌐 Live Demo
+<p align="center">
+  <img src="screenshots/desktop.webp" width="65%" alt="Desktop game with three pairs revealed, including the bridge, the sanshin and the whale shark">
+  <img src="screenshots/mobile.webp" width="27%" alt="The same game in a 390 by 844 pixel mobile viewport with the full grid and restart button visible">
+</p>
 
-[▶ Play Memory Game](https://chrislaurent4.github.io/Memory-Game/)
+## How to play
 
-The game is available directly in your browser and features a French-language interface.
+1. Select a card to start the timer. Select a second card to complete one move.
+2. Matching cards stay visible with a green outline. Other cards turn face down after one second.
+3. Find all eight pairs to see your move count and time. The lowest move count wins, with eight as the perfect score.
 
-## 📖 Project Overview
+Choose **Rejouer** to restart at any time or **Nouvelle partie** after a win. Both buttons shuffle the board and reset the counters while keeping your personal best.
 
-Memory Game is a browser-based card matching game designed to challenge visual memory and concentration.
+## Behind the game
 
-The objective is to find all eight matching pairs by remembering the position of each card on the board.
+I built this project during my Web and Mobile Development training at Studi. For version 2.0, I turned a simple matching game into a tribute to Okinawa. The turquoise card backs carry the Japanese characters 沖縄, and the tropical fish card features a photograph I took myself.
 
-This project focuses on JavaScript fundamentals, DOM manipulation, event handling and game logic.
+One challenge was handling a restart while two cards were still being compared. The game stores the pending timeout so it can cancel that comparison before building a new board. This prevents a previous turn from affecting the next game.
 
-## ✨ Features
+- **Board** — JavaScript duplicates eight local WebP images, shuffles the deck and creates 16 cards in a responsive CSS Grid.
+- **Input** — The game ignores clicks on revealed cards and blocks further selections while comparing a pair.
+- **Timing** — The timer measures elapsed time from the first valid click and stops when the game confirms the final pair.
+- **Personal best** — The game stores the fewest moves in `localStorage` when available. It remains playable if storage is unavailable.
 
-- 16-card game board (4 × 4 grid)
-- Eight matching pairs
-- Random card shuffling
-- CSS card-flipping animations
-- Automatic pair matching
-- Visual feedback for matching cards
-- Delayed reversal of unmatched cards
-- Multiple-click protection
-- Victory detection
+<p align="center">
+  <img src="screenshots/victory.webp" width="58%" alt="Victory dialog showing 19 moves in 1 minute 42 seconds and a button to start another game">
+</p>
 
-## 🕹️ How to Play
+## Run locally
 
-1. Click on a card to reveal its image.
-2. Select a second card.
-3. If both cards match, they remain visible.
-4. If they do not match, they flip back after a short delay.
-5. Memorize the position of each image.
-6. Find all eight pairs to win the game.
+Download and extract the repository or clone it with Git.
 
-## ⚙️ Game Logic
+```bash
+git clone https://github.com/chrislaurent4/Memory-Game.git
+cd Memory-Game
+```
 
-The game uses JavaScript to manage card interactions and track the current game state.
+Open `index.html` in a browser. All card images are included in `images/`. No build step or package installation is required.
 
-- Shuffle cards at the beginning of each game.
-- Track selected cards.
-- Compare revealed images.
-- Temporarily prevent additional selections during comparisons.
-- Keep matching pairs visible.
-- Reset unmatched cards using setTimeout().
-- Detect when all pairs have been found.
+## Manual checks
 
-## 🛠️ Technologies
+I tested the game in Firefox on macOS and used Firefox Responsive Design Mode to check the layout at 390 px and 320 px widths.
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Page structure |
-| CSS3 | Layout, styling and animations |
-| Vanilla JavaScript | Game logic and user interactions |
-| GitHub Pages | Hosting and deployment |
+| Scenario | Expected result |
+| --- | --- |
+| Select the same card twice | The move counter stays unchanged. |
+| Select a third card during a comparison | Only the first two cards are compared. |
+| Restart during a comparison | The new board starts face down at zero moves and 00:00. |
+| Finish a game in fewer moves and reload | The new record persists when browser storage is available. |
+| Finish in more moves than the record | The previous best remains visible. |
 
-## 💻 Technical Skills
+## Credits
 
-- DOM manipulation
-- JavaScript event listeners
-- Arrays and functions
-- Conditional logic
-- Game state management
-- Asynchronous execution with setTimeout()
-- CSS animations and transitions
-- Git and GitHub
-- Web application deployment
+**[Christophe Laurent](https://github.com/chrislaurent4)** — Developer and photographer of the tropical fish image.
 
-## 📂 Project Structure
-
-| File | Description |
-|---|---|
-| index.html | Main HTML document |
-| style.css | Styling and card animations |
-| script.js | Game logic and event handling |
-| README.md | Project documentation |
-
-## 🚀 Potential Improvements
-
-- Move counter
-- Game timer
-- Restart button
-- Enhanced victory screen
-- Best score storage using localStorage
-- Multiple difficulty levels
-- Improved visual design
-
-## 📌 Project Status
-
-Functional and deployed on GitHub Pages.
-
-The current version provides a complete playable memory matching game.
-
-## 👤 Author
-
-**Christophe Laurent**
-
-Web and Mobile Development Student at Studi
-
-[GitHub Profile](https://github.com/chrislaurent4)
-
+The other seven card images are AI-generated illustrations inspired by Okinawa. They depict a hibiscus, Kouri Bridge, a beach on Miyakojima, a sanshin, a shisa, Shuri Castle and a whale shark.
