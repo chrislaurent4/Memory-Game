@@ -1,42 +1,369 @@
+/* ========================================
+   OKINAWA MEMORY
+   Palette de couleurs
+======================================== */
+
+:root {
+    --sand: #F8F5ED;
+    --ocean: #123B4A;
+    --turquoise: #087F8C;
+    --hibiscus: #B83E42;
+    --green: #2D8765;
+    --gold: #D6B77A;
+    --white: #FFFFFF;
+}
+
+/* ========================================
+   Paramètres généraux
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 16px;
+    background-color: var(--sand);
+    color: var(--ocean);
     font-family: Arial, sans-serif;
     text-align: center;
 }
 
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   En-tête
+======================================== */
+
+.game-header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.japanese-title {
+    margin: 6px 0;
+    color: var(--turquoise);
+    font-size: 24px;
+    letter-spacing: 12px;
+    padding-left: 12px;
+}
+
+.japanese-title::before,
+.japanese-title::after {
+    content: "";
+    display: inline-block;
+    width: 45px;
+    height: 1px;
+    margin: 0 16px;
+    vertical-align: middle;
+    background-color: var(--gold);
+}
+
+.subtitle {
+    margin: 12px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   Statistiques
+======================================== */
+
+.game-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 14px 0;
+    margin-bottom: 20px;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.stat + .stat {
+    border-left: 1px solid var(--gold);
+}
+
+.stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#moves,
+#timer,
+#best-score {
+    font-size: 24px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: var(--turquoise);
+}
+
+/* ========================================
+   Plateau de jeu
+======================================== */
+
 #game-board {
     display: grid;
-    grid-template-columns: repeat(4, 100px);
-    grid-template-rows: repeat(4, 100px);
-    gap: 10px;
-    justify-content: center;
-    margin: 30px auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto 24px;
+    perspective: 1000px;
 }
+
+/* ========================================
+   Dos des cartes
+======================================== */
 
 .card {
-    background-color: #ccc;
-    border-radius: 5px;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
     cursor: pointer;
-    transform: rotateY(0deg);
-    transition: all 0.5s;
 
+    background-color: var(--turquoise);
+
+    background-image:
+        repeating-radial-gradient(
+            circle at 50% 100%,
+            transparent 0 4px,
+            rgba(255, 255, 255, 0.18) 4px 5px,
+            transparent 5px 8px
+        );
+
+    background-size: 28px 14px;
+
+    box-shadow: 0 4px 8px rgba(18, 59, 74, 0.16);
+
+    transform: rotateY(0deg);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.25s ease;
 }
+
+/* Encadrement décoratif */
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Décoration centrale */
+
+.card::after {
+    content: "沖縄";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    font-size: clamp(16px, 4vw, 24px);
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+@media (hover: hover) {
+    .card:not(.flip):not(.matched):hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 14px rgba(18, 59, 74, 0.24);
+    }
+}
+
+/* ========================================
+   Retournement des cartes
+======================================== */
 
 .card .card-content {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0;
-    transition: all 0.3s;
+    transform: rotateY(180deg);
+    transition: opacity 0.2s ease;
 }
 
-.card.flip .card-content {
-    opacity: 1;
-    max-width: 100%;
+.card.flip,
+.card.matched {
+    transform: rotateY(180deg);
 }
+
+.card.flip .card-content,
+.card.matched .card-content {
+    opacity: 1;
+}
+
+.card.flip::before,
+.card.flip::after,
+.card.matched::before,
+.card.matched::after {
+    display: none;
+}
+
+/* ========================================
+   Paires trouvées
+======================================== */
 
 .card.matched {
-    border: solid 4px green;
-    box-sizing: border-box;
+    border: 4px solid var(--green);
     cursor: default;
+    box-shadow: 0 3px 8px rgba(45, 135, 101, 0.25);
 }
 
-.card.flip {
-    transform: rotateY(180deg);
+/* ========================================
+   Boutons
+======================================== */
+
+#restart-btn,
+#play-again-btn {
+    padding: 14px 38px;
+    background-color: var(--hibiscus);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+#restart-btn:hover,
+#play-again-btn:hover {
+    background-color: #963237;
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+.card:focus-visible {
+    outline: 3px solid var(--ocean);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   Fenêtre de victoire
+======================================== */
+
+#victory-dialog {
+    width: min(90%, 400px);
+    padding: 32px;
+    background-color: var(--sand);
+    color: var(--ocean);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+#victory-dialog::backdrop {
+    background-color: rgba(18, 59, 74, 0.7);
+}
+
+#victory-dialog h2 {
+    margin-top: 0;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--turquoise);
+}
+
+#final-moves,
+#final-time {
+    font-weight: bold;
+}
+
+#play-again-btn {
+    margin-top: 12px;
+}
+
+/* ========================================
+   Adaptation aux smartphones
+======================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .game-header {
+        margin-bottom: 18px;
+    }
+
+    .japanese-title {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .stat-label {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    #moves,
+    #timer,
+    #best-score {
+        font-size: 20px;
+    }
+
+    #game-board {
+        gap: 8px;
+    }
+
+    .card {
+        border-radius: 9px;
+    }
+
+    .card::before {
+        inset: 4px;
+    }
+
+    .card.matched {
+        border-width: 3px;
+    }
+}
+
+/* ========================================
+   Accessibilité
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card .card-content,
+    #restart-btn,
+    #play-again-btn {
+        transition: none;
+    }
 }
